@@ -1,0 +1,16 @@
+{
+  "name": "static-landing-page",
+  "version": "1.0.0",
+  "description": "A simple Node.js static landing page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^5.0.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

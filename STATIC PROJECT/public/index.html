@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoleLift | Elevate Your Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="logo">SoleLift</div>
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#new">New Arrivals</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a class="btn" href="#shop" style="display: none;">Shop Now</a></li>
+      </ul>
+      <a class="btn" href="#shop">Shop Now</a>
+      <button class="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="label">New 2026 Collection</div>
+      <h1>Run Faster. Land Softer. Look Sharper.</h1>
+      <p>Discover premium performance footwear engineered for every run, city street, and adventure.</p>
+      <div class="cta-row">
+        <a class="btn" href="#shop">Shop New Arrivals</a>
+        <a class="btn btn-secondary" href="#featured">View Bestsellers</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="section-head reveal">
+    <h2>Featured Footwear</h2>
+    <p>High-performance sneakers crafted with lightweight cushioning and modern aesthetics.</p>
+  </section>
+
+  <section class="cards">
+    <article class="product-card reveal">
+      <img src="img1.jpeg" alt="Black running shoe">
+      <div class="card-body">
+        <span class="tag">Running</span>
+        <div class="prod-title">Velocity Air</div>
+        <p class="prod-desc">Responsive foam and breathable mesh for peak daily performance.</p>
+        <div class="price-row">
+          <span class="old-price">$149</span><span>$119</span>
+        </div>
+        <a class="btn" href="#shop">Add to cart</a>
+      </div>
+    </article>
+    <article class="product-card reveal">
+      <img src="img2.jpeg" alt="White lifestyle shoe">
+      <div class="card-body">
+        <span class="tag">Lifestyle</span>
+        <div class="prod-title">Cloud Step</div>
+        <p class="prod-desc">Minimalist design with all-day comfort and superior arch support.</p>
+        <div class="price-row">
+          <span class="old-price">$139</span><span>$109</span>
+        </div>
+        <a class="btn" href="#shop">Add to cart</a>
+      </div>
+    </article>
+    <article class="product-card reveal">
+      <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1000&q=80"
+        alt="Trail shoe">
+      <div class="card-body">
+        <span class="tag">Trail</span>
+        <div class="prod-title">Mountain Grip</div>
+        <p class="prod-desc">Water-resistant outsole and rugged traction for any terrain.</p>
+        <div class="price-row">
+          <span class="old-price">$169</span><span>$139</span>
+        </div>
+        <a class="btn" href="#shop">Add to cart</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="hero-grid" id="new">
+    <article class="feature reveal">
+      <div class="feature-icon">01</div>
+      <div>
+        <h3>Fast Returns</h3>
+        <p>Hassle-free 30-day returns for all shoe orders.</p>
+      </div>
+    </article>
+    <article class="feature reveal">
+      <div class="feature-icon">02</div>
+      <div>
+        <h3>Ultimate Comfort</h3>
+        <p>Engineered cushioning optimized for joint support.</p>
+      </div>
+    </article>
+    <article class="feature reveal">
+      <div class="feature-icon">03</div>
+      <div>
+        <h3>Premium Materials</h3>
+        <p>Sustainably sourced fabrics and durable soles.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="newsletter" class="newsletter reveal">
+    <h3>Join the SoleLift Club</h3>
+    <p>Be the first to know about new drops, exclusive deals, and community events.</p>
+    <form>
+      <input type="email" placeholder="Enter your email" required aria-label="Email for newsletter">
+      <button type="submit" class="btn">Subscribe</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="logo">SoleLift</div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div style="font-size: 0.85rem; opacity: 0.7;">© 2026 SoleLift. All rights reserved.</div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">
+    ↑
+  </button>
+
+  <script>
+    // Reveal animations on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.classList.add('animate-up');
+      observer.observe(el);
+    });
+
+    // Mobile Hamburger Menu
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.classList.toggle('toggle');
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('toggle');
+      });
+    });
+
+    // Back to Top Button
+    const backToTop = document.querySelector('.back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+
+</html>
